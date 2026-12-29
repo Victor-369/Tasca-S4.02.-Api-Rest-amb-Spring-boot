@@ -1,7 +1,7 @@
 package cat.itacademy.s04.t02.n01.fruit.controller;
 
-import cat.itacademy.s04.t02.n01.fruit.dto.FruitDto;
-import cat.itacademy.s04.t02.n01.fruit.dto.FruitFromDatabaseDto;
+import cat.itacademy.s04.t02.n01.fruit.dto.FruitRequestDto;
+import cat.itacademy.s04.t02.n01.fruit.dto.FruitResponseDto;
 import cat.itacademy.s04.t02.n01.fruit.service.FruitService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,8 +25,8 @@ public class FruitControllerTest {
 
     @Test
     void createFruit_givenValidData_returnsCreatedFruit() throws Exception {
-        given(fruitService.createFruit(new FruitDto("Kiwi", 10)))
-                .willReturn(new FruitFromDatabaseDto(1L, "Kiwi", 10));
+        given(fruitService.createFruit(new FruitRequestDto("Kiwi", 10)))
+                .willReturn(new FruitResponseDto(1L, "Kiwi", 10));
 
         mockMvc.perform(post("/fruits")
                         .contentType(MediaType.APPLICATION_JSON)
