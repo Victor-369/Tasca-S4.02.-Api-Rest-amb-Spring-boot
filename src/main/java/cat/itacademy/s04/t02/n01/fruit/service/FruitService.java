@@ -10,12 +10,13 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class FruitService {
     private final FruitRepository fruitRepository;
+
     public FruitService(FruitRepository fruitRepository) {
         this.fruitRepository = fruitRepository;
     }
 
     @Transactional
-    public FruitResponseDto createFruit(FruitRequestDto fruitRequestDto)  {
+    public FruitResponseDto createFruit(FruitRequestDto fruitRequestDto) {
         Fruit newFruit = Fruit.of(fruitRequestDto.name(), fruitRequestDto.weightInKilos());
 
         Fruit savedFruit = this.fruitRepository.save(newFruit);
