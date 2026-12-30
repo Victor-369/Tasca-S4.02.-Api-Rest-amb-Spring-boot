@@ -21,7 +21,6 @@ public class FruitService {
 
         Fruit savedFruit = this.fruitRepository.save(newFruit);
 
-        return new FruitResponseDto(savedFruit.getId(), savedFruit.getName(),
-                savedFruit.getWeightInKilos());
+        return FruitResponseDto.from(savedFruit);
     }
 }
