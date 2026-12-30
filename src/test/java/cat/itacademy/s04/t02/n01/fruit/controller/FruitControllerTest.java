@@ -4,6 +4,9 @@ import cat.itacademy.s04.t02.n01.fruit.dto.FruitRequestDto;
 import cat.itacademy.s04.t02.n01.fruit.dto.FruitResponseDto;
 import cat.itacademy.s04.t02.n01.fruit.service.FruitService;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
@@ -40,5 +43,76 @@ public class FruitControllerTest {
                 .andExpect(jsonPath("$.id").value(1L))
                 .andExpect(jsonPath("$.name").value("Kiwi"))
                 .andExpect(jsonPath("$.weightInKilos").value(10));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"", " "})
+    void createFruit_whenNameIsBlank_returnsBadRequest(String name) throws Exception {
+        mockMvc.perform(post("/fruits")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                    {
+                        "name": "%s",
+                        "weightInKilos": 10
+                    }
+                    """.formatted(name)))
+                .andExpect(status().isBadRequest());
+    }
+
+    @ParameterizedTest
+    @CsvSource({"-9", "0"})
+    void createFruit_whenWeightIsNotPositive_returnsBadRequest(int weight) throws Exception {
+        mockMvc.perform(post("/fruits")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                    {
+                        "name": "Banana",
+                        "weightInKilos": %d
+                    }
+                    """.formatted(weight)))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void createFruit_whenNameIsTooLong_returnsBadRequest() throws Exception {
+        String name = "A".repeat(256);
+
+        mockMvc.perform(post("/fruits")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                    {
+                        "name": "%s",
+                        "weightInKilos": 10
+                    }
+                    """.formatted(name)))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void createFruit_whenNameHasMaximumLength_returnsCreated() throws Exception {
+        String name = "A".repeat(255);
+
+        mockMvc.perform(post("/fruits")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                    {
+                        "name": "%s",
+                        "weightInKilos": 10
+                    }
+                    """.formatted(name)))
+                .andExpect(status().isCreated());
+    }
+
+    @Test
+    void createFruit_whenWeightIsDecimal_returnsBadRequest() throws Exception {
+        mockMvc.perform(post("/fruits")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                    {
+                        "name": "Kiwi",
+                        "weightInKilos": 10.7
+                    }
+                    """))
+                .andExpect(status().isBadRequest());
     }
 }
