@@ -11,6 +11,7 @@ import org.mockito.Captor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -30,9 +31,10 @@ public class FruitServiceTest {
 
     @Test
     void createFruit_givenValidData_returnsSavedFruit() {
-        Fruit newFruit = Fruit.of("Banana", 5);
+        Fruit savedFruit = Fruit.of("Banana", 5);
+        ReflectionTestUtils.setField(savedFruit, "id", 1L);
         given(fruitRepository.save(any(Fruit.class)))
-                .willReturn(newFruit);
+                .willReturn(savedFruit);
 
         FruitRequestDto fruitRequestDto = new FruitRequestDto("Banana", 5);
         FruitResponseDto fruitResponseDto = fruitService.createFruit(fruitRequestDto);
@@ -44,5 +46,7 @@ public class FruitServiceTest {
         assertEquals(5, capturedFruit.getWeightInKilos());
         assertEquals("Banana", fruitResponseDto.name());
         assertEquals(5, fruitResponseDto.weightInKilos());
+
+        assertEquals(1L, fruitResponseDto.id());
     }
 }
