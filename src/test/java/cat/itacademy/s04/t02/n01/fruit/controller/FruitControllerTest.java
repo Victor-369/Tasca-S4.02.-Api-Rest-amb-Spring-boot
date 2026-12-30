@@ -60,7 +60,7 @@ public class FruitControllerTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"-9", "0"})
+    @ValueSource(ints = {-9, 0})
     void createFruit_whenWeightIsNotPositive_returnsBadRequest(int weight) throws Exception {
         mockMvc.perform(post("/fruits")
                         .contentType(MediaType.APPLICATION_JSON)
