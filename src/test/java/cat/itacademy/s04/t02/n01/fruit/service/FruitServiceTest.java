@@ -13,6 +13,9 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.BDDMockito.given;
@@ -48,5 +51,15 @@ public class FruitServiceTest {
         assertEquals(5, fruitResponseDto.weightInKilos());
 
         assertEquals(1L, fruitResponseDto.id());
+    }
+
+    @Test
+    void getAllFruits_whenNoFruitsExist_returnsEmptyList() {
+        given(fruitRepository.findAll())
+                .willReturn(List.of());
+
+        List<FruitResponseDto> listFruits = fruitService.getAllFruits();
+
+        assertTrue(listFruits.isEmpty());
     }
 }

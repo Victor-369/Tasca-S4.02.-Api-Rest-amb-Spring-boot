@@ -7,6 +7,8 @@ import cat.itacademy.s04.t02.n01.fruit.repository.FruitRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 public class FruitService {
     private final FruitRepository fruitRepository;
@@ -22,5 +24,13 @@ public class FruitService {
         Fruit savedFruit = this.fruitRepository.save(newFruit);
 
         return FruitResponseDto.from(savedFruit);
+    }
+
+    @Transactional(readOnly = true)
+    public List<FruitResponseDto> getAllFruits() {
+        return fruitRepository.findAll()
+                .stream()
+                .map(FruitResponseDto::from)
+                .toList();
     }
 }
