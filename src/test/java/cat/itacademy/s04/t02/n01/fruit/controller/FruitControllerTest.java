@@ -5,7 +5,6 @@ import cat.itacademy.s04.t02.n01.fruit.dto.FruitResponseDto;
 import cat.itacademy.s04.t02.n01.fruit.service.FruitService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
