@@ -169,4 +169,10 @@ public class FruitControllerTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.detail").value("Fruit with ID 99 not found"));
     }
+
+    @Test
+    void getFruitById_whenIdIsNotNumeric_returnsBadRequest() throws Exception {
+        mockMvc.perform(get("/fruits/abc"))
+                .andExpect(status().isBadRequest());
+    }
 }
