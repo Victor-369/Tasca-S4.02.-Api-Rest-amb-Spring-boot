@@ -2,6 +2,7 @@ package cat.itacademy.s04.t02.n01.fruit.service;
 
 import cat.itacademy.s04.t02.n01.fruit.dto.FruitRequestDto;
 import cat.itacademy.s04.t02.n01.fruit.dto.FruitResponseDto;
+import cat.itacademy.s04.t02.n01.fruit.exception.FruitNotFoundException;
 import cat.itacademy.s04.t02.n01.fruit.model.Fruit;
 import cat.itacademy.s04.t02.n01.fruit.repository.FruitRepository;
 import org.junit.jupiter.api.Test;
@@ -16,6 +17,7 @@ import org.springframework.test.util.ReflectionTestUtils;
 import java.util.List;
 import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -91,5 +93,18 @@ public class FruitServiceTest {
         FruitResponseDto fruitResponseDto = fruitService.getFruitById(1L);
 
         assertEquals(expectedFruit, fruitResponseDto);
+    }
+
+    @Test
+    void getFruitById_givenUnknownId_throwsFruitNotFoundException() {
+        given(fruitRepository.findById(99L))
+                .willReturn(Optional.empty());
+
+        FruitNotFoundException exception = assertThrows(
+                FruitNotFoundException.class,
+                () -> fruitService.getFruitById(99L)
+        );
+
+        assertEquals("Fruit with ID 99 not found", exception.getMessage());
     }
 }

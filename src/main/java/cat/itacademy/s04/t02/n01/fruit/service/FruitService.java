@@ -2,6 +2,7 @@ package cat.itacademy.s04.t02.n01.fruit.service;
 
 import cat.itacademy.s04.t02.n01.fruit.dto.FruitRequestDto;
 import cat.itacademy.s04.t02.n01.fruit.dto.FruitResponseDto;
+import cat.itacademy.s04.t02.n01.fruit.exception.FruitNotFoundException;
 import cat.itacademy.s04.t02.n01.fruit.model.Fruit;
 import cat.itacademy.s04.t02.n01.fruit.repository.FruitRepository;
 import org.springframework.stereotype.Service;
@@ -38,6 +39,6 @@ public class FruitService {
     public FruitResponseDto getFruitById(Long id) {
         return this.fruitRepository.findById(id)
                 .map(FruitResponseDto::from)
-                .orElseThrow();
+                .orElseThrow(() -> new FruitNotFoundException(id));
     }
 }
