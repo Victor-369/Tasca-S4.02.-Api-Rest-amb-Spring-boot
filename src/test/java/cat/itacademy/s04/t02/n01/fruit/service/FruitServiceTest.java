@@ -62,4 +62,20 @@ public class FruitServiceTest {
 
         assertTrue(listFruits.isEmpty());
     }
+
+    @Test
+    void getAllFruits_whenFruitsExist_returnsAllFruits() {
+        Fruit kiwi = Fruit.of("Kiwi", 3);
+        ReflectionTestUtils.setField(kiwi, "id", 1L);
+        Fruit banana = Fruit.of("Banana", 1);
+        ReflectionTestUtils.setField(banana, "id", 2L);
+        given(fruitRepository.findAll())
+                .willReturn(List.of(kiwi, banana));
+        List<FruitResponseDto> expectedFruits = List.of(new FruitResponseDto(1L, "Kiwi", 3),
+                new FruitResponseDto(2L, "Banana", 1));
+
+        List<FruitResponseDto> listFruits = fruitService.getAllFruits();
+
+        assertEquals(expectedFruits, listFruits);
+    }
 }
