@@ -135,4 +135,15 @@ public class FruitControllerTest {
                 .andExpect(jsonPath("$[1].name").value("Banana"))
                 .andExpect(jsonPath("$[1].weightInKilos").value(1));
     }
+
+    @Test
+    void getAllFruits_whenNoFruitsExist_returnsEmptyArray() throws Exception {
+        given(fruitService.getAllFruits())
+                .willReturn(List.of());
+
+        mockMvc.perform(get("/fruits"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray())
+                .andExpect(jsonPath("$").isEmpty());
+    }
 }
