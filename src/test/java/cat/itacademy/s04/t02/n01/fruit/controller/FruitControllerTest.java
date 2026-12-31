@@ -12,7 +12,11 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.util.List;
+
+import static org.hamcrest.Matchers.hasSize;
 import static org.mockito.BDDMockito.given;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -113,5 +117,22 @@ public class FruitControllerTest {
                     }
                     """))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void getAllFruits_whenFruitsExist_returnsAllFruits() throws Exception {
+        given(fruitService.getAllFruits())
+                .willReturn(List.of(new FruitResponseDto(1L, "Kiwi", 2),
+                        new FruitResponseDto(2L, "Banana", 1)));
+
+        mockMvc.perform(get("/fruits"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(2)))
+                .andExpect(jsonPath("$[0].id").value(1L))
+                .andExpect(jsonPath("$[0].name").value("Kiwi"))
+                .andExpect(jsonPath("$[0].weightInKilos").value(2))
+                .andExpect(jsonPath("$[1].id").value(2L))
+                .andExpect(jsonPath("$[1].name").value("Banana"))
+                .andExpect(jsonPath("$[1].weightInKilos").value(1));
     }
 }

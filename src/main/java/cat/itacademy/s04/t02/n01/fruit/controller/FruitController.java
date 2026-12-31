@@ -5,10 +5,13 @@ import cat.itacademy.s04.t02.n01.fruit.dto.FruitResponseDto;
 import cat.itacademy.s04.t02.n01.fruit.service.FruitService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @RestController
 public class FruitController {
@@ -22,5 +25,10 @@ public class FruitController {
     @PostMapping("/fruits")
     public FruitResponseDto createFruit(@RequestBody @Valid FruitRequestDto fruitRequestDto) {
         return this.fruitService.createFruit(fruitRequestDto);
+    }
+
+    @GetMapping("/fruits")
+    public List<FruitResponseDto> getAllFruits() {
+        return this.fruitService.getAllFruits();
     }
 }
