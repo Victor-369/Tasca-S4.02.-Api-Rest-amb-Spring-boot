@@ -6,6 +6,7 @@ import cat.itacademy.s04.t02.n01.fruit.service.FruitService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -32,5 +33,10 @@ public class FruitController {
     @GetMapping
     public List<FruitResponseDto> getAllFruits() {
         return this.fruitService.getAllFruits();
+    }
+
+    @GetMapping("/{id}")
+    public FruitResponseDto getFruitById(@PathVariable Long id) {
+        return this.fruitService.getFruitById(id);
     }
 }

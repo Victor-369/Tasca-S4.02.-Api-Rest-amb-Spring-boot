@@ -146,4 +146,16 @@ public class FruitControllerTest {
                 .andExpect(jsonPath("$").isArray())
                 .andExpect(jsonPath("$").isEmpty());
     }
+
+    @Test
+    void getFruitById_givenExistingId_returnsFruit() throws Exception {
+        given(fruitService.getFruitById(9L))
+                .willReturn(new FruitResponseDto(9L, "Kiwi", 2));
+
+        mockMvc.perform(get("/fruits/9"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(9L))
+                .andExpect(jsonPath("$.name").value("Kiwi"))
+                .andExpect(jsonPath("$.weightInKilos").value(2));
+    }
 }
