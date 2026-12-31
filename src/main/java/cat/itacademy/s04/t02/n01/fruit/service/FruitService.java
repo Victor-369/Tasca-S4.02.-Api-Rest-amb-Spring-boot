@@ -33,4 +33,11 @@ public class FruitService {
                 .map(FruitResponseDto::from)
                 .toList();
     }
+
+    @Transactional(readOnly = true)
+    public FruitResponseDto getFruitById(Long id) {
+        return this.fruitRepository.findById(id)
+                .map(FruitResponseDto::from)
+                .orElseThrow();
+    }
 }

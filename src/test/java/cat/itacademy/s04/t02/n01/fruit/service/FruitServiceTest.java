@@ -14,6 +14,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -77,5 +78,18 @@ public class FruitServiceTest {
         List<FruitResponseDto> listFruits = fruitService.getAllFruits();
 
         assertEquals(expectedFruits, listFruits);
+    }
+
+    @Test
+    void getFruitById_givenExistingId_returnsFruit() {
+        Fruit banana = Fruit.of("Banana", 1);
+        ReflectionTestUtils.setField(banana, "id", 1L);
+        given(fruitRepository.findById(1L))
+                .willReturn(Optional.of(banana));
+        FruitResponseDto expectedFruit = new FruitResponseDto(1L, "Banana", 1);
+
+        FruitResponseDto fruitResponseDto = fruitService.getFruitById(1L);
+
+        assertEquals(expectedFruit, fruitResponseDto);
     }
 }
