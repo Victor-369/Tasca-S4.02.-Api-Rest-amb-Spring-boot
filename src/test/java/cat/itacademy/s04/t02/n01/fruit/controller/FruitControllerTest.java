@@ -2,6 +2,7 @@ package cat.itacademy.s04.t02.n01.fruit.controller;
 
 import cat.itacademy.s04.t02.n01.fruit.dto.FruitRequestDto;
 import cat.itacademy.s04.t02.n01.fruit.dto.FruitResponseDto;
+import cat.itacademy.s04.t02.n01.fruit.exception.FruitNotFoundException;
 import cat.itacademy.s04.t02.n01.fruit.service.FruitService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -157,5 +158,15 @@ public class FruitControllerTest {
                 .andExpect(jsonPath("$.id").value(9L))
                 .andExpect(jsonPath("$.name").value("Kiwi"))
                 .andExpect(jsonPath("$.weightInKilos").value(2));
+    }
+
+    @Test
+    void getFruitById_givenUnknownId_returnsNotFound() throws Exception {
+        given(fruitService.getFruitById(99L))
+                .willThrow(new FruitNotFoundException(99L));
+
+        mockMvc.perform(get("/fruits/99"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.detail").value("Fruit with ID 99 not found"));
     }
 }
