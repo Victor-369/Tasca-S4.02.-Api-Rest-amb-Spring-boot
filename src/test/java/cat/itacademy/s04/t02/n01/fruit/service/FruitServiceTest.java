@@ -124,4 +124,18 @@ public class FruitServiceTest {
         assertEquals("Kiwi2", fruitResponseDto.name());
         assertEquals(10, fruitResponseDto.weightInKilos());
     }
+
+    @Test
+    void updateFruit_givenUnknownId_throwsFruitNotFoundException() {
+        FruitRequestDto fruitRequestDto = new FruitRequestDto("Kiwi3", 7);
+        given(fruitRepository.findById(99L))
+                .willReturn(Optional.empty());
+
+        FruitNotFoundException exception = assertThrows(
+                FruitNotFoundException.class,
+                () -> fruitService.updateFruit(99L, fruitRequestDto)
+        );
+
+        assertEquals("Fruit with ID 99 not found", exception.getMessage());
+    }
 }
