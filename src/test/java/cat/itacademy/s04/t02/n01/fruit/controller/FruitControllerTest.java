@@ -20,6 +20,7 @@ import static org.hamcrest.Matchers.hasSize;
 import static org.mockito.BDDMockito.given;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -40,11 +41,11 @@ public class FruitControllerTest {
         mockMvc.perform(post("/fruits")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                    {
-                        "name": "Kiwi",
-                        "weightInKilos": 10
-                    }
-                    """))
+                                {
+                                    "name": "Kiwi",
+                                    "weightInKilos": 10
+                                }
+                                """))
                 .andExpect(status().isCreated())
                 .andExpect(header().string(HttpHeaders.LOCATION, "/fruits/1"))
                 .andExpect(jsonPath("$.id").value(1L))
@@ -58,11 +59,11 @@ public class FruitControllerTest {
         mockMvc.perform(post("/fruits")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                    {
-                        "name": "%s",
-                        "weightInKilos": 10
-                    }
-                    """.formatted(name)))
+                                {
+                                    "name": "%s",
+                                    "weightInKilos": 10
+                                }
+                                """.formatted(name)))
                 .andExpect(status().isBadRequest());
     }
 
@@ -72,11 +73,11 @@ public class FruitControllerTest {
         mockMvc.perform(post("/fruits")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                    {
-                        "name": "Banana",
-                        "weightInKilos": %d
-                    }
-                    """.formatted(weight)))
+                                {
+                                    "name": "Banana",
+                                    "weightInKilos": %d
+                                }
+                                """.formatted(weight)))
                 .andExpect(status().isBadRequest());
     }
 
@@ -87,11 +88,11 @@ public class FruitControllerTest {
         mockMvc.perform(post("/fruits")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                    {
-                        "name": "%s",
-                        "weightInKilos": 10
-                    }
-                    """.formatted(name)))
+                                {
+                                    "name": "%s",
+                                    "weightInKilos": 10
+                                }
+                                """.formatted(name)))
                 .andExpect(status().isBadRequest());
     }
 
@@ -104,11 +105,11 @@ public class FruitControllerTest {
         mockMvc.perform(post("/fruits")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                    {
-                        "name": "%s",
-                        "weightInKilos": 10
-                    }
-                    """.formatted(name)))
+                                {
+                                    "name": "%s",
+                                    "weightInKilos": 10
+                                }
+                                """.formatted(name)))
                 .andExpect(status().isCreated());
     }
 
@@ -117,11 +118,11 @@ public class FruitControllerTest {
         mockMvc.perform(post("/fruits")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                    {
-                        "name": "Kiwi",
-                        "weightInKilos": 10.7
-                    }
-                    """))
+                                {
+                                    "name": "Kiwi",
+                                    "weightInKilos": 10.7
+                                }
+                                """))
                 .andExpect(status().isBadRequest());
     }
 
@@ -179,5 +180,25 @@ public class FruitControllerTest {
     void getFruitById_whenIdIsNotNumeric_returnsBadRequest() throws Exception {
         mockMvc.perform(get("/fruits/abc"))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void updateFruit_givenValidData_returnsUpdatedFruit() throws Exception {
+        FruitRequestDto fruitRequestDto = new FruitRequestDto("Kiwi3", 7);
+        given(fruitService.updateFruit(99L, fruitRequestDto))
+                .willReturn(new FruitResponseDto(99L, "Kiwi3", 7));
+
+        mockMvc.perform(put("/fruits/99")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                    "name": "Kiwi3",
+                                    "weightInKilos": 7
+                                }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(99L))
+                .andExpect(jsonPath("$.name").value("Kiwi3"))
+                .andExpect(jsonPath("$.weightInKilos").value(7));
     }
 }
