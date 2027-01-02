@@ -107,4 +107,21 @@ public class FruitServiceTest {
 
         assertEquals("Fruit with ID 99 not found", exception.getMessage());
     }
+
+    @Test
+    void updateFruit_givenExistingId_returnsUpdatedFruit() {
+        Fruit kiwi = Fruit.of("Kiwi", 3);
+        ReflectionTestUtils.setField(kiwi, "id", 5L);
+        given(fruitRepository.findById(5L))
+                .willReturn(Optional.of(kiwi));
+
+        FruitRequestDto fruitRequestDto = new FruitRequestDto("Kiwi2", 10);
+        FruitResponseDto fruitResponseDto = fruitService.updateFruit(5L, fruitRequestDto);
+
+        assertEquals("Kiwi2", kiwi.getName());
+        assertEquals(10, kiwi.getWeightInKilos());
+        assertEquals(5L, fruitResponseDto.id());
+        assertEquals("Kiwi2", fruitResponseDto.name());
+        assertEquals(10, fruitResponseDto.weightInKilos());
+    }
 }

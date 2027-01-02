@@ -41,4 +41,14 @@ public class FruitService {
                 .map(FruitResponseDto::from)
                 .orElseThrow(() -> new FruitNotFoundException(id));
     }
+
+    @Transactional
+    public FruitResponseDto updateFruit(Long id, FruitRequestDto fruitRequestDto) {
+        Fruit fruit = this.fruitRepository.findById(id)
+                .orElseThrow(() -> new FruitNotFoundException(id));
+
+        fruit.update(fruitRequestDto.name(), fruitRequestDto.weightInKilos());
+
+        return FruitResponseDto.from(fruit);
+    }
 }
